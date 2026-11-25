@@ -3,15 +3,58 @@
   "title": "AdmissionDischargeEvent",
   "description": "Valid event on hospital_raw produced by admissions_discharges_producer.py (Member 1). ~5% of messages are intentionally invalid and must be rejected/cleaned by NiFi.",
   "type": "object",
-  "required": ["event_id", "event_type", "patient_id", "department", "bed_id", "timestamp", "wait_minutes"],
+  "required": [
+    "event_id",
+    "event_type",
+    "patient_id",
+    "department",
+    "bed_id",
+    "timestamp",
+    "wait_minutes"
+  ],
   "properties": {
-    "event_id": {"type": "string", "format": "uuid"},
-    "event_type": {"type": "string", "enum": ["ADMIT", "DISCHARGE", "WAITING"]},
-    "patient_id": {"type": "string", "pattern": "^P-[0-9]+$"},
-    "department": {"type": "string", "enum": ["ICU", "ER", "SURGERY"]},
-    "bed_id": {"type": ["string", "null"], "pattern": "^(ICU|ER|SURGERY)-[0-9]+$", "description": "null when event_type is WAITING"},
-    "timestamp": {"type": "string", "format": "date-time", "description": "ISO-8601 to the second, no timezone, e.g. 2017-04-01T00:34:39"},
-    "wait_minutes": {"type": "integer", "minimum": 0, "maximum": 240}
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "ADMIT",
+        "DISCHARGE",
+        "WAITING"
+      ]
+    },
+    "patient_id": {
+      "type": "string",
+      "pattern": "^P-[0-9]+$"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "ICU",
+        "ER",
+        "SURGERY"
+      ]
+    },
+    "bed_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(ICU|ER|SURGERY)-[0-9]+$",
+      "description": "null when event_type is WAITING"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 to the second, no timezone, e.g. 2017-04-01T00:34:39"
+    },
+    "wait_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240
+    }
   },
   "additionalProperties": false
 }

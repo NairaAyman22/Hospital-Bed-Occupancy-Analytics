@@ -6,6 +6,8 @@ import time
 import uuid
 import pandas as pd
 
+OPD_DEPARTMENT = "OPD"
+
 def load_patients(path):
    
     df = pd.read_csv(path)
@@ -36,7 +38,7 @@ def pick_department(row):
         return "ICU"
     if row["TYPE OF ADMISSION-EMERGENCY/OPD"] == "E":
         return "ER"
-    return "SURGERY"
+    return OPD_DEPARTMENT
 
 
 def make_event(kind, patient_id, department, when, rng):
@@ -110,6 +112,7 @@ def main():
         events = events[: args.limit]
     print(f"[DATA] patients={len(patients)}  events={len(events)}  "
           f"from {events[0]['timestamp']} to {events[-1]['timestamp']}", file=sys.stderr)
+    print("[NOTE] time of day is SIMULATED (the dataset has dates only); dates are real.", file=sys.stderr)
 
     producer = None
     if not args.dry_run:

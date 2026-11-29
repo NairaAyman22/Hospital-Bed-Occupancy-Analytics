@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BedStatusSnapshotRecord",
+  "description": "One bed's state in a complete hospital inventory snapshot. Records are published to hospital_raw.",
+  "type": "object",
+  "required": ["event_id", "snapshot_id", "bed_id", "department", "status", "patient_id", "timestamp"],
+  "properties": {
+    "event_id": {"type": "string", "format": "uuid"},
+    "snapshot_id": {"type": "string", "format": "uuid", "description": "Shared by all bed records in the same snapshot"},
+    "bed_id": {"type": "string", "pattern": "^(ICU|ER|SURGERY)-[0-9]{3}$"},
+    "department": {"type": "string", "enum": ["ICU", "ER", "SURGERY"]},
+    "status": {"type": "string", "enum": ["OCCUPIED", "AVAILABLE", "MAINTENANCE"]},
+    "patient_id": {"type": ["string", "null"]},
+    "timestamp": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}

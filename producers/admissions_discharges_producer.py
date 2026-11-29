@@ -8,10 +8,8 @@ import pandas as pd
 
 OPD_DEPARTMENT = "OPD"
 
-def load_patients(path):
-   
+def load_patients(path):  
     df = pd.read_csv(path)
-
     month = pd.to_datetime(df["month year"].astype(str).str.strip(), format="%b-%y", errors="coerce").dt.to_period("M")
     stay_days = pd.to_numeric(df["DURATION OF STAY"], errors="coerce")
 
@@ -96,7 +94,7 @@ def main():
     ap = argparse.ArgumentParser(description="Admissions & Discharges producer")
     ap.add_argument("--file", default="HDHI Admission data.csv")
     ap.add_argument("--topic", default="hospital_raw")
-    ap.add_argument("--bootstrap", default="localhost:9092", help="جوه Docker: kafka:29092")
+    ap.add_argument("--bootstrap", default="localhost:9092", help=" Docker: kafka:29092")
     ap.add_argument("--limit", type=int, default=0, help="the number of events to send (0 = all)")
     ap.add_argument("--delay", type=float, default=0.01, help="latency between events in seconds (0 = no delay)")
     ap.add_argument("--bad-rate", type=float, default=0.05, help="the rate of extra bad events to send (0 = none)")
@@ -112,7 +110,7 @@ def main():
         events = events[: args.limit]
     print(f"[DATA] patients={len(patients)}  events={len(events)}  "
           f"from {events[0]['timestamp']} to {events[-1]['timestamp']}", file=sys.stderr)
-    print("[NOTE] time of day is SIMULATED (the dataset has dates only); dates are real.", file=sys.stderr)
+    print("!! time of day is SIMULATED", file=sys.stderr)
 
     producer = None
     if not args.dry_run:

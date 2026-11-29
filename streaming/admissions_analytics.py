@@ -13,14 +13,20 @@ SCHEMA = StructType([
     StructField("wait_minutes", IntegerType()),
 ])
 
+VALID_DEPARTMENTS = ("ICU", "ER", "SURGERY", "OPD")
+
+def read_events_file(spark, path):
+ 
+    with open(path, encoding="utf-8") as f:
+        is_array = f.read(50).lstrip().startswith("[")
+    return spark.read.schema(SCHEMA).option("multiLine", is_array).json(path)
 
 def clean(events):
-   
     events = (events
               .withColumn("department", F.upper(F.trim("department")))  
               .withColumn("ts", F.expr("try_to_timestamp(`timestamp`)"))) 
     is_valid = (
-        F.col("department").isin("ICU", "ER", "SURGERY")
+        F.col("department").isin(*VALID_DEPARTMENTS)
         & F.col("event_type").isin("ADMIT", "DISCHARGE", "WAITING")
         & F.col("ts").isNotNull()
         & F.col("patient_id").isNotNull()
@@ -28,9 +34,7 @@ def clean(events):
     )
     return events.withColumn("is_valid", is_valid)
 
-
 def analyze(events, name):
-    
     if name == "quality":
         return events.groupBy("is_valid").count()
 
@@ -44,12 +48,11 @@ def analyze(events, name):
     elif name == "hour":
         by = [F.hour("ts").alias("hour"), "department"]
         order = ["hour", "department"]
-    else:  # weekday
+    else:  
         by = [F.dayofweek("ts").alias("weekday_num"), F.date_format("ts", "E").alias("weekday"), "department"]
         order = ["weekday_num", "department"]
 
     return ok.groupBy(*by).agg(admissions, discharges).orderBy(*order)
-
 
 def main():
     ap = argparse.ArgumentParser(description="Admission/Discharge analytics")
@@ -59,13 +62,16 @@ def main():
     ap.add_argument("--file", help="test from a file instead of Kafka (JSON lines)")
     args = ap.parse_args()
 
+    if args.analysis == "hour":
+        print("!!: hour of day is SIMULATED")
+
     spark = (SparkSession.builder.appName("AdmissionsAnalytics")
              .config("spark.sql.shuffle.partitions", "4")
              .getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
 
     if args.file:                                       
-        events = clean(spark.read.schema(SCHEMA).json(args.file))
+        events = clean(read_events_file(spark, args.file))
         analyze(events, args.analysis).show(60, truncate=False)
         return
 
@@ -84,7 +90,6 @@ def main():
         .trigger(processingTime="5 seconds")
         .start()
         .awaitTermination())
-
 
 if __name__ == "__main__":
     main()

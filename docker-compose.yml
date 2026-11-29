@@ -69,6 +69,8 @@ services:
       - "7077:7077"
     command: >
       bash -c "/opt/spark/bin/spark-class org.apache.spark.deploy.master.Master"
+    volumes:
+      - .:/opt/project
 
   spark-worker:
     image: apache/spark:3.5.1-python3
@@ -80,6 +82,8 @@ services:
       - SPARK_WORKER_CORES=2
     command: >
       bash -c "/opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077"
+    volumes:
+      - .:/opt/project
 
   postgres:
     image: postgres:15
@@ -96,3 +100,4 @@ services:
 volumes:
   nifi_data:
   postgres_data:
+

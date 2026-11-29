@@ -1,389 +1,298 @@
 [
   {
-    "event_id": "ded97a1c-7c6d-4332-8419-a1ff49565e62",
-    "event_type": "ADMIT",
-    "patient_id": "P-234635",
-    "department": "ICU",
-    "bed_id": "ICU-48",
-    "timestamp": "2017-04-01T00:12:45",
-    "wait_minutes": 3
-  },
-  {
-    "event_id": "8e2671e0-e559-42e8-b874-8026e17bfd2b",
-    "event_type": "ADMIT",
-    "patient_id": "P-233512",
-    "department": "ICU",
-    "bed_id": "ICU-3",
-    "timestamp": "2017-04-01T01:42:14",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "7bcafdde-4487-404d-90ec-02d17bd155be",
-    "event_type": "ADMIT",
-    "patient_id": "P-161261",
-    "department": "ICU",
-    "bed_id": "ICU-12",
-    "timestamp": "2017-04-01T02:00:46",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "05b4581e-e8b6-478a-a1f6-1e9f99dcef9f",
-    "event_type": "ADMIT",
-    "patient_id": "P-170322",
-    "department": "ICU",
-    "bed_id": "ICU-40",
-    "timestamp": "2017-04-01T02:49:59",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "7342f81b-e9dd-41f0-b0ac-7be4575c7f5e",
-    "event_type": "ADMIT",
-    "patient_id": "P-5696",
-    "department": "Cardio",
-    "bed_id": "ICU-1",
-    "timestamp": "2017-04-01T02:49:59",
-    "wait_minutes": 15
-  },
-  {
-    "event_id": "86a2062b-247e-464d-be64-580c2ebd9ffb",
-    "event_type": "ADMIT",
-    "patient_id": "P-413903",
-    "department": "ICU",
-    "bed_id": "ICU-106",
-    "timestamp": "2017-04-01T02:52:02",
-    "wait_minutes": 8
-  },
-  {
-    "event_id": "7bc700b9-e3f4-488c-bc15-f85433efa68c",
-    "event_type": "ADMIT",
-    "patient_id": "P-234658",
-    "department": "SURGERY",
-    "bed_id": "SURGERY-24",
-    "timestamp": "2017-04-01T02:58:36",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "71d7cda9-c279-44cb-94af-1a28b15e8798",
-    "event_type": "ADMIT",
-    "patient_id": "P-232597",
-    "department": "ICU",
-    "bed_id": "ICU-34",
-    "timestamp": "2017-04-01T03:06:24",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "cc28d965-eceb-4aea-ad37-7cbe26a3a61e",
-    "event_type": "ADMIT",
-    "patient_id": "P-234486",
-    "department": "ICU",
-    "bed_id": "ICU-57",
-    "timestamp": "2017-04-01T03:37:17",
-    "wait_minutes": 6
-  },
-  {
-    "event_id": "68029e40-ea35-43bd-a2c8-879b2aa6ca52",
-    "event_type": "ADMIT",
-    "patient_id": "P-277983",
-    "department": "ICU",
-    "bed_id": "ICU-95",
-    "timestamp": "2017-04-01T04:15:47",
-    "wait_minutes": 21
-  },
-  {
-    "event_id": "1f46614d-3e16-40c6-9a75-4325e906ac4a",
-    "event_type": "ADMIT",
-    "patient_id": "P-233419",
-    "department": "ICU",
-    "bed_id": "ICU-113",
-    "timestamp": "2017-04-01T07:23:22",
-    "wait_minutes": 8
-  },
-  {
-    "event_id": "f3800f0f-2c56-43a1-96ee-d98bc61de4e8",
-    "event_type": "ADMIT",
-    "patient_id": "P-234882",
-    "department": "ICU",
-    "bed_id": "ICU-75",
-    "timestamp": "2017-04-01T09:01:05",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "8564b0a3-f0af-4aaa-99ee-cdafa6957929",
-    "event_type": "ADMIT",
-    "patient_id": "P-359717",
-    "department": "ICU",
-    "bed_id": "ICU-99",
-    "timestamp": "2017-04-01T10:29:33",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "36b6d95f-63d2-4e7e-ad97-5e3c5badc8f1",
-    "event_type": "ADMIT",
-    "patient_id": "P-323820",
-    "department": "ER",
-    "bed_id": "ER-28",
-    "timestamp": "2017-04-01T12:05:48",
-    "wait_minutes": 6
-  },
-  {
-    "event_id": "8990a1d1-adf7-45ad-b10d-6faf438bbc03",
-    "event_type": "ADMIT",
-    "patient_id": "P-219007",
-    "department": "ICU",
-    "bed_id": "ICU-82",
-    "timestamp": "2017-04-01T12:25:56",
-    "wait_minutes": 8
-  },
-  {
-    "event_id": "95e3d44e-4ac5-4630-ba85-34f9342f767c",
-    "event_type": "ADMIT",
-    "patient_id": "P-86443",
-    "department": "ICU",
-    "bed_id": "ICU-69",
-    "timestamp": "2017-04-01T13:10:29",
-    "wait_minutes": 2
-  },
-  {
-    "event_id": "dcbc886a-f31c-443b-9528-e327970e4ebc",
-    "event_type": "ADMIT",
-    "patient_id": "P-413903",
-    "department": "ICU",
-    "bed_id": "ICU-9",
-    "timestamp": "2017-04-01T13:14:43",
-    "wait_minutes": 8
-  },
-  {
-    "event_id": "c66c28ea-95b9-4167-8474-2f84c143bee0",
-    "event_type": "ADMIT",
-    "patient_id": "P-380213",
-    "department": "ICU",
-    "bed_id": "ICU-29",
-    "timestamp": "2017-04-01T13:49:41",
-    "wait_minutes": 5
-  },
-  {
-    "event_id": "ea5b3bcd-e068-4420-b8bd-727a68c4ecaf",
-    "event_type": "ADMIT",
-    "patient_id": "P-67070",
-    "department": "ICU",
-    "bed_id": "ICU-24",
-    "timestamp": "2017-04-01T13:59:24",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "e83205ed-1c8b-4c80-804b-1b0c01a384af",
-    "event_type": "ADMIT",
-    "patient_id": "P-62180",
-    "department": "ICU",
-    "bed_id": "ICU-47",
-    "timestamp": "2017-04-01T14:57:37",
-    "wait_minutes": 3
-  },
-  {
-    "event_id": "4eeb5fdc-ff0a-45fe-9edc-808ed8d21e93",
+    "event_id": "bdd640fb-0667-4ad1-9c80-317fa3b1799d",
     "event_type": "ADMIT",
     "patient_id": "P-234735",
     "department": "ICU",
-    "bed_id": "ICU-4",
-    "timestamp": "2017-04-01T16:01:47",
-    "wait_minutes": 16
-  },
-  {
-    "event_id": "02c8e6d2-63cd-481e-9c6f-90a087a054e8",
-    "event_type": "ADMIT",
-    "patient_id": "P-359756",
-    "department": "ER",
-    "bed_id": "ER-22",
-    "timestamp": "2017-04-01T16:50:43",
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
     "wait_minutes": 0
   },
   {
-    "event_id": "7416be41-a30c-4fdf-b9b7-136398790d4b",
-    "event_type": "ADMIT",
-    "patient_id": "P-153218",
-    "department": "ICU",
-    "bed_id": "ICU-13",
-    "timestamp": "2017-04-01T16:56:55",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "51248597-7fce-4136-bd11-892a63b47912",
+    "event_id": "bd9c66b3-ad3c-4d6d-9a3d-1fa7bc8960a9",
     "event_type": "ADMIT",
     "patient_id": "P-234696",
     "department": "ICU",
-    "bed_id": "ICU-77",
-    "timestamp": "2017-04-01T19:43:47",
-    "wait_minutes": 5
-  },
-  {
-    "event_id": "352d785c-706d-4a29-8b24-ff5d17966df7",
-    "event_type": "ADMIT",
-    "patient_id": "P-7676",
-    "department": "ICU",
-    "bed_id": "ICU-1",
-    "timestamp": "2017-04-01T19:43:47",
-    "wait_minutes": -5
-  },
-  {
-    "event_id": "bd513ea9-6777-49ad-af1a-5e33c154bb75",
-    "event_type": "ADMIT",
-    "patient_id": "P-380246",
-    "department": "ICU",
-    "bed_id": "ICU-101",
-    "timestamp": "2017-04-01T20:32:58",
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
     "wait_minutes": 0
   },
   {
-    "event_id": "b25c4c62-56a5-449d-8f41-885231d4943a",
+    "event_id": "11e20b8f-6b0d-449b-af03-675a1600a35a",
     "event_type": "ADMIT",
-    "patient_id": "P-234675",
+    "patient_id": "P-234696",
     "department": "ICU",
-    "bed_id": "ICU-85",
-    "timestamp": "2017-04-01T20:44:27",
-    "wait_minutes": 22
+    "bed_id": null,
+    "timestamp": null,
+    "wait_minutes": 0
   },
   {
-    "event_id": "d4fb892a-7591-477f-a8fa-cc7ebeb6d65e",
+    "event_id": "4a23d596-2217-4ead-9bc4-96cb8e81973e",
     "event_type": "ADMIT",
-    "patient_id": "P-380206",
+    "patient_id": "P-234696",
     "department": "ICU",
-    "bed_id": "ICU-110",
-    "timestamp": "2017-04-01T21:32:38",
-    "wait_minutes": 4
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
+    "wait_minutes": -10
   },
   {
-    "event_id": "fef6968e-6883-459d-85af-52d98347d4d1",
+    "event_id": "17fc695a-07a0-4a6e-8822-e8f36c031199",
     "event_type": "ADMIT",
-    "patient_id": "P-208455",
+    "patient_id": "P-234882",
     "department": "ICU",
-    "bed_id": "ICU-21",
-    "timestamp": "2017-04-01T21:38:16",
-    "wait_minutes": 9
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
+    "wait_minutes": 0
   },
   {
-    "event_id": "2c068689-0997-4cb4-98b1-636752de4556",
+    "event_id": "d3ac94af-0f21-4db6-acad-4a268d116ece",
+    "event_type": "ADMIT",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "ff50bde4-3825-47b8-9cab-cc97663f1c97",
+    "event_type": "ADMIT",
+    "patient_id": "P-323820",
+    "department": "ER",
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "301850c5-a38f-4547-923a-736994e3bf91",
+    "event_type": "ADMIT",
+    "patient_id": "P-323820",
+    "department": "ER",
+    "bed_id": null,
+    "timestamp": "not-a-time",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "dc713d96-0c0f-4195-817a-f08a1745d6d8",
+    "event_type": "ADMIT",
+    "patient_id": "P-359756",
+    "department": "ER",
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "10f1bc81-448a-4a9e-a6b2-bc5b50c187fc",
+    "event_type": "ADMIT",
+    "patient_id": "P-234658",
+    "department": "OPD",
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "405cacec-8774-49a9-b7d2-1e02ff01cf99",
     "event_type": "ADMIT",
     "patient_id": "P-375806",
-    "department": "SURGERY",
-    "bed_id": "SURGERY-23",
-    "timestamp": "2017-04-01T21:43:46",
-    "wait_minutes": 3
+    "department": "OPD",
+    "bed_id": null,
+    "timestamp": "2017-04-01T08:00:00",
+    "wait_minutes": 0
   },
   {
-    "event_id": "e2e52ae1-42ed-40a1-93a8-573a33a14d7e",
-    "event_type": "ADMIT",
-    "patient_id": "P-233403",
-    "department": "ICU",
-    "bed_id": "ICU-68",
-    "timestamp": "2017-04-01T22:41:04",
-    "wait_minutes": 3
-  },
-  {
-    "event_id": "277d532f-ca3e-476b-8b11-5bebae4ece13",
-    "event_type": "ADMIT",
-    "patient_id": "P-234563",
-    "department": "ICU",
-    "bed_id": "ICU-66",
-    "timestamp": "2017-04-01T23:21:06",
-    "wait_minutes": 10
-  },
-  {
-    "event_id": "7cc5d9e7-fd4f-436d-9bba-bf0865002370",
+    "event_id": "ce88cb2d-d4e8-4839-bc3e-058be0f3eab0",
     "event_type": "ADMIT",
     "patient_id": "P-178279",
     "department": "ER",
-    "bed_id": "ER-3",
-    "timestamp": "2017-04-02T01:31:52",
-    "wait_minutes": 15
-  },
-  {
-    "event_id": "650a677f-f524-425f-ae3b-8a3792d81757",
-    "event_type": "DISCHARGE",
-    "patient_id": "P-161261",
-    "department": "ICU",
-    "bed_id": "ICU-12",
-    "timestamp": "2017-04-02T02:00:46",
+    "bed_id": null,
+    "timestamp": "2017-04-02T08:00:00",
     "wait_minutes": 0
   },
   {
-    "event_id": "b0d63755-14a4-482a-85ae-9c4d595b99dc",
+    "event_id": "66245bfa-4fcc-439a-b683-d2e6337ea2df",
     "event_type": "ADMIT",
-    "patient_id": "P-161261",
+    "patient_id": "P-359974",
+    "department": "OPD",
+    "bed_id": null,
+    "timestamp": "2017-04-02T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "3da9c2a9-0ed4-4f1a-bd4c-bf374eb93eff",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-178279",
     "department": "ER",
-    "bed_id": "ER-33",
-    "timestamp": "2017-04-02T02:00:46",
-    "wait_minutes": 21
-  },
-  {
-    "event_id": "c415237f-3a62-47db-8ca7-7f2f34e662cf",
-    "event_type": "DISCHARGE",
-    "patient_id": "P-170322",
-    "department": "ICU",
-    "bed_id": "ICU-40",
-    "timestamp": "2017-04-02T02:49:59",
+    "bed_id": null,
+    "timestamp": "2017-04-02T12:00:00",
     "wait_minutes": 0
   },
   {
-    "event_id": "bd9cdb85-d5ab-4066-b11c-1adbdb6ba737",
-    "event_type": "ADMIT",
-    "patient_id": "P-170322",
+    "event_id": "9132b63e-f162-47e4-a9c3-49e03602f8ac",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234658",
+    "department": "OPD",
+    "bed_id": null,
+    "timestamp": "2017-04-02T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "a6a3a450-6513-470e-a69e-0d37f2a74de4",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234658",
+    "department": "XYZ",
+    "bed_id": null,
+    "timestamp": "2017-04-02T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "f143262f-dc5c-4eed-8da0-365bf89897b9",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-375806",
+    "department": "OPD",
+    "bed_id": null,
+    "timestamp": "2017-04-02T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "23b8c1e9-3924-46de-beb1-3b9046685257",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234735",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2017-04-03T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "9a1de644-815e-46d1-bb8f-aa1837f8a88b",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2017-04-03T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "7e570ddf-8270-40a8-a369-b584ff5e9ff0",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-323820",
     "department": "ER",
-    "bed_id": "ER-20",
-    "timestamp": "2017-04-02T02:49:59",
+    "bed_id": null,
+    "timestamp": "2017-04-04T12:00:00",
     "wait_minutes": 0
   },
   {
-    "event_id": "3b5cf6aa-2b1a-461b-bf2e-c4c36151a3b1",
+    "event_id": "28f49481-a0a0-4dc4-a720-9bdf1c11f735",
     "event_type": "DISCHARGE",
-    "patient_id": "P-413903",
-    "department": "ICU",
-    "bed_id": "ICU-106",
-    "timestamp": "2017-04-02T02:52:02",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "dbe639b5-17e4-491c-af63-4c7cdd056339",
-    "event_type": "DISCHARGE",
-    "patient_id": "P-6312",
-    "department": "SURGERY",
-    "bed_id": "ICU-1",
-    "timestamp": null,
-    "wait_minutes": 60
-  },
-  {
-    "event_id": "62820fab-91a1-4276-b2a0-4e52b4c433d8",
-    "event_type": "ADMIT",
-    "patient_id": "P-413903",
-    "department": "SURGERY",
-    "bed_id": "SURGERY-28",
-    "timestamp": "2017-04-02T02:52:02",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "1ea40713-6d6f-4e94-b7de-7324e6c1bbe5",
-    "event_type": "ADMIT",
-    "patient_id": "P-380683",
-    "department": "ICU",
-    "bed_id": "ICU-64",
-    "timestamp": "2017-04-02T03:42:31",
-    "wait_minutes": 0
-  },
-  {
-    "event_id": "d6e23074-0156-49eb-b457-3c64f6ed13ce",
-    "event_type": "ADMIT",
-    "patient_id": "P-380144",
+    "patient_id": "P-359756",
     "department": "ER",
-    "bed_id": "ER-13",
-    "timestamp": "2017-04-02T03:57:02",
+    "bed_id": null,
+    "timestamp": "2017-04-04T12:00:00",
     "wait_minutes": 0
   },
   {
-    "event_id": "68f8aa2d-c610-4374-bf3f-150b7e5d3967",
-    "event_type": "ADMIT",
-    "patient_id": "P-278785",
+    "event_id": "972a8469-1641-4f82-8b9d-2434e465e150",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234696",
     "department": "ICU",
-    "bed_id": "ICU-42",
-    "timestamp": "2017-04-02T04:55:38",
-    "wait_minutes": 33
+    "bed_id": null,
+    "timestamp": "2017-04-05T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "5f987c71-a65e-488e-abf3-ad39fec21bbe",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-359974",
+    "department": "OPD",
+    "bed_id": null,
+    "timestamp": "2017-04-07T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "d66ec576-b7e6-4b4d-93d5-326f9b032c39",
+    "event_type": "ADMIT",
+    "patient_id": "P-359974",
+    "department": "OPD",
+    "bed_id": null,
+    "timestamp": "2017-10-02T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "405db449-c06a-4817-a7bb-18babfd4f67c",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-359974",
+    "department": "OPD",
+    "bed_id": null,
+    "timestamp": "2017-10-07T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "2cda80c3-01b7-4981-8bda-94f689020a97",
+    "event_type": "ADMIT",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2018-02-24T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "a86bbcdb-583e-4b4b-91c9-1bec9f5b6c70",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2018-02-24T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "57441456-3fde-4aa3-8255-65b6bbcee7a3",
+    "event_type": "ADMIT",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2018-02-28T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "83f0c495-eb6b-4d5e-a6fa-79079469c7b1",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2018-03-03T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "b314e6bc-3b86-432c-bded-034ca68af9e7",
+    "event_type": "ADMIT",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2018-07-11T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "2e0dce66-411f-40b7-9ce8-2eb07d758978",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2018-07-13T12:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "725ad157-b43c-483c-b393-02bc539eceb1",
+    "event_type": "ADMIT",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2018-07-15T08:00:00",
+    "wait_minutes": 0
+  },
+  {
+    "event_id": "b2701138-be7e-4841-bf32-6f49ffb7c38f",
+    "event_type": "DISCHARGE",
+    "patient_id": "P-234882",
+    "department": "ICU",
+    "bed_id": null,
+    "timestamp": "2018-07-20T12:00:00",
+    "wait_minutes": 0
   }
 ]

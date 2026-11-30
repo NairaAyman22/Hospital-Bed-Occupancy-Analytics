@@ -7,7 +7,7 @@
     "event_id": {"type": "string", "format": "uuid"},
     "event_type": {"type": "string", "enum": ["ADMIT", "DISCHARGE", "WAITING"]},
     "patient_id": {"type": "string", "pattern": "^P-[0-9]+$"},
-    "department": {"type": "string", "enum": ["ICU", "ER", "SURGERY", "OPD"]},
+    "department": {"type": "string", "enum": ["ICU", "ER","OPD"]},
     "bed_id": {"type": ["string", "null"], "pattern": "^(ICU|ER|OPD)-[0-9]+$"},
     "timestamp": {"type": "string", "format": "date-time"},
     "wait_minutes": {"type": "integer", "minimum": 0, "maximum": 240}

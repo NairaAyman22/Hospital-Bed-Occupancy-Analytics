@@ -13,7 +13,7 @@ SCHEMA = StructType([
     StructField("wait_minutes", IntegerType()),
 ])
 
-VALID_DEPARTMENTS = ("ICU", "ER", "SURGERY", "OPD")
+VALID_DEPARTMENTS = ("ICU", "ER", "OPD")
 
 def read_events_file(spark, path):
  

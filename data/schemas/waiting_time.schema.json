@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WaitingTimeEvent",
+  "description": "One patient waiting event published to hospital_raw by waiting_time_producer.py (Member 3). Same fields as the admissions events, with event_type fixed to WAITING. About 5% of messages are intentionally invalid and are rejected by NiFi.",
+  "type": "object",
+  "required": ["event_id", "event_type", "patient_id", "department", "bed_id", "timestamp", "wait_minutes"],
+  "properties": {
+    "event_id": {"type": "string", "format": "uuid"},
+    "event_type": {"type": "string", "enum": ["WAITING"]},
+    "patient_id": {"type": "string", "pattern": "^P-[0-9]+$"},
+    "department": {"type": "string", "enum": ["ICU", "ER", "OPD"]},
+    "bed_id": {"type": "null", "description": "Always null: a waiting patient has no bed yet"},
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$",
+      "description": "ISO-8601 to the second, no timezone, e.g. 2017-04-01T00:43:46"
+    },
+    "wait_minutes": {"type": "integer", "minimum": 0, "maximum": 240}
+  },
+  "additionalProperties": false
+}

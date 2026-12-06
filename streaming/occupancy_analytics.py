@@ -4,6 +4,12 @@ from pyspark.sql import SparkSession, Window
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType, StructField, StructType
 
+EXPECTED_BEDS = {
+    "ICU": 207,
+    "ER": 25,
+    "OPD": 43,
+    "SURGERY": 30
+}
 
 SCHEMA = StructType([
     StructField("event_id", StringType()),
@@ -40,29 +46,67 @@ def analyze(records, analysis):
     if analysis == "quality":
         return records.filter("is_snapshot").groupBy("is_valid").count()
 
-    valid = records.filter("is_valid").dropDuplicates(["snapshot_id", "bed_id"])
+    valid = records.filter("is_valid").dropDuplicates(
+        ["snapshot_id", "bed_id"]
+    )
 
     result = valid.groupBy("snapshot_id", "department").agg(
         F.min("ts").alias("snap_ts"),
         F.count("bed_id").alias("total_beds"),
-        F.sum(F.when(F.col("status") == "OCCUPIED", 1).otherwise(0)).alias("occupied_beds"),
-        F.sum(F.when(F.col("status") == "AVAILABLE", 1).otherwise(0)).alias("available_beds"),
-        F.sum(F.when(F.col("status") == "MAINTENANCE", 1).otherwise(0)).alias("maintenance_beds"),
+        F.sum(
+            F.when(F.col("status") == "OCCUPIED", 1).otherwise(0)
+        ).alias("occupied_beds"),
+        F.sum(
+            F.when(F.col("status") == "AVAILABLE", 1).otherwise(0)
+        ).alias("available_beds"),
+        F.sum(
+            F.when(F.col("status") == "MAINTENANCE", 1).otherwise(0)
+        ).alias("maintenance_beds"),
     )
 
-    return (result
-            .withColumn("snapshot_date", F.to_date("snap_ts"))
-            .withColumn("snapshot_time", F.date_format("snap_ts", "yyyy-MM-dd HH:mm:ss"))
-            .withColumn("occupancy_rate_pct",
-                        F.when(F.col("total_beds") > 0,
-                               F.round(F.col("occupied_beds") * 100.0 / F.col("total_beds"), 2))
-                        .otherwise(F.lit(0.0)))
-            .withColumn("usable_occupancy_pct",
-                        F.when(F.col("total_beds") - F.col("maintenance_beds") > 0,
-                               F.round(F.col("occupied_beds") * 100.0
-                                       / (F.col("total_beds") - F.col("maintenance_beds")), 2))
-                        .otherwise(F.lit(0.0)))
-            .drop("snap_ts"))
+    capacity_df = valid.sparkSession.createDataFrame(
+        [
+            (department, capacity)
+            for department, capacity in EXPECTED_BEDS.items()
+        ],
+        ["department", "expected_beds"]
+    )
+
+    result = (
+        result
+        .join(capacity_df, on="department", how="inner")
+        .filter(F.col("total_beds") == F.col("expected_beds"))
+        .drop("expected_beds")
+    )
+
+    return (
+        result
+        .withColumn("snapshot_date", F.to_date("snap_ts"))
+        .withColumn(
+            "snapshot_time",
+            F.date_format("snap_ts", "yyyy-MM-dd HH:mm:ss")
+        )
+        .withColumn(
+            "occupancy_rate_pct",
+            F.when(
+                F.col("total_beds") > 0,
+                F.round(
+                    F.col("occupied_beds") * 100.0 / F.col("total_beds"), 2
+                )
+            ).otherwise(F.lit(0.0))
+        )
+        .withColumn(
+            "usable_occupancy_pct",
+            F.when(
+                F.col("total_beds") - F.col("maintenance_beds") > 0,
+                F.round(
+                    F.col("occupied_beds") * 100.0 /
+                    (F.col("total_beds") - F.col("maintenance_beds")), 2
+                )
+            ).otherwise(F.lit(0.0))
+        )
+        .drop("snap_ts")
+    )
 
 
 def finish(result, analysis):

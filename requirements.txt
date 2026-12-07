@@ -1,0 +1,5 @@
+pandas
+kafka-python
+psycopg2-binary
+streamlit>=1.37
+plotly>=5.5

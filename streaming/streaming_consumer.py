@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from storage.db_writer import write_to_db
+
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, from_json, when, lit, to_json, struct, concat_ws
 from pyspark.sql.types import StructType, StructField, StringType, IntegerType
@@ -93,6 +99,7 @@ def process_admissions(batch_df, batch_id):
 
         print(f"Hospital Peak {metric}:")
         peak_time.find_hospital_peak(batch_df, "hour", metric).show()
+    write_to_db(batch_df, "admissions_hourly")
 
 def process_daily(batch_df, batch_id):
     print(f"\nDaily Analytics Batch: {batch_id}")
@@ -111,11 +118,19 @@ def process_daily(batch_df, batch_id):
 
         print(f"Hospital Peak Weekday {metric}:")
         peak_time.find_hospital_peak(weekday, "weekday", metric).show()
+    write_to_db(batch_df, "admissions_daily")
 
 # Waiting Time
 def process_waiting(batch_df, batch_id):
     print(f"\nWaiting Time Batch: {batch_id}")
     batch_df.show(50, truncate=False)
+    if "hour" in batch_df.columns:
+        table = "waiting_hourly"
+    elif "long_waits" in batch_df.columns:
+        table = "waiting_alerts"
+    else:
+        table = "waiting_department"
+    write_to_db(batch_df, table)   
 
 
 # Occupancy and Alerts
@@ -126,6 +141,8 @@ def process_occupancy(batch_df, batch_id):
     status = high_occupancy.detect_high_occupancy(
         batch_df, HIGH_OCCUPANCY_THRESHOLD
     )
+    write_to_db(
+    status.withColumn("threshold_pct", lit(HIGH_OCCUPANCY_THRESHOLD)),"bed_occupancy")
 
     alerts = high_occupancy.get_high_occupancy_alerts(status)
 
@@ -162,7 +179,7 @@ def start_query(df, callback, checkpoint):
     return (df.writeStream
             .outputMode("complete")
             .foreachBatch(callback)
-            .option("checkpointLocation", checkpoint)
+            .option("checkpointLocation", checkpoint + "_db")
             .trigger(processingTime="5 seconds")
             .start())
 

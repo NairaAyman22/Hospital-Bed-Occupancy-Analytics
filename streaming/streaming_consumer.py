@@ -1,255 +1,188 @@
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import(col, from_json, when, lit, to_json, struct, concat_ws)
-from pyspark.sql.types import (StructType, StructField, StringType, IntegerType)
-import admissions_analytics as admissions
-import peak_time_analytics as peak_time
-import occupancy_analytics as occupancy
-import high_occupancy_detection as high_occupancy
-import waiting_time_analytics as waiting
+from pyspark.sql.functions import col, from_json, when, lit, to_json, struct, concat_ws
+from pyspark.sql.types import StructType, StructField, StringType, IntegerType
+from pyspark.sql import functions as F
 
-#configuration
+import admissions_analytics as admissions
+import occupancy_analytics as occupancy
+import waiting_time_analytics as waiting
+import peak_time_analytics as peak_time
+import high_occupancy_detection as high_occupancy
+
+
+# Configuration
 BOOTSTRAP = "kafka:29092"
 TOPIC = "hospital_clean"
-
+ALERT_TOPIC = "hospital_alerts"
 HIGH_OCCUPANCY_THRESHOLD = 75
 
-ALERT_TOPIC = "hospital_alerts"
 
-#create Spark Session
-spark = (
-    SparkSession.builder
-    .appName("Hospital_Shared_Consumer")
-    .config("spark.sql.shuffle.partitions", "4")
-    .getOrCreate()
-)
+# Spark Session
+spark = (SparkSession.builder
+         .appName("Hospital_Shared_Consumer")
+         .config("spark.sql.shuffle.partitions", "4")
+         .getOrCreate())
 
 spark.sparkContext.setLogLevel("WARN")
-print("Spark Session Created Successfully!")
+# Previously sent alerts
+sent_alert_keys = {
+    row.key for row in
+    spark.read.format("kafka").option("kafka.bootstrap.servers", BOOTSTRAP).option("subscribe", ALERT_TOPIC)
+    .load().selectExpr("CAST(key AS STRING) AS key").distinct().collect()}
 
-#define Json schema 
+# Shared Schema
 schema = StructType([
-    StructField("event_id", StringType(), True),
-    StructField("snapshot_id", StringType(), True),
-    StructField("event_type", StringType(), True),
-    StructField("patient_id", StringType(), True),
-    StructField("department", StringType(), True),
-    StructField("bed_id", StringType(), True),
-    StructField("status", StringType(), True),
-    StructField("timestamp", StringType(), True),
-    StructField("wait_minutes", IntegerType(), True)
+    StructField("event_id", StringType()),
+    StructField("snapshot_id", StringType()),
+    StructField("event_type", StringType()),
+    StructField("patient_id", StringType()),
+    StructField("department", StringType()),
+    StructField("bed_id", StringType()),
+    StructField("status", StringType()),
+    StructField("timestamp", StringType()),
+    StructField("wait_minutes", IntegerType())
 ])
 
-#read streaming data from Kafka topic
-kafka_df = (
-    spark.readStream
-    .format("kafka")
-    .option("kafka.bootstrap.servers", BOOTSTRAP)
-    .option("subscribe", TOPIC)
-    .option("startingOffsets", "earliest")
-    .load()
-)
 
-# Convert Kafka messages to structured data
-parsed_df = kafka_df.select(
-    from_json(
-        col("value").cast("string"), schema).alias("data"),
-        col("topic"),
-        col("partition"),
-        col("offset")
-)
-
-structured_df = parsed_df.select(
-    "data.*",
-    "topic",
-    "partition",
-    "offset"
-)
-
-#identify the message type
-classified_df = structured_df.withColumn(
-    "message_type",
-    when(col("snapshot_id").isNotNull(), "BED_STATUS")
-    .when(col("event_type").isin("ADMIT", "DISCHARGE"), "ADMISSION")
-    .when(col("event_type") == "WAITING","WAITING")
-    .otherwise("UNKNOWN")
-)
-def process_batch(batch_df, batch_id):
-    print(f"\nBatch: {batch_id}")
-
-    #get only admission and discharge messages
-    admission_events = (
-        batch_df
-        .filter(col("message_type") == "ADMISSION")
-        .select(
-            "event_id",
-            "event_type",
-            "patient_id",
-            "department",
-            "bed_id",
-            "timestamp",
-            "wait_minutes"
-        )
-        .dropDuplicates(["event_id"])
-    )
-
-    #clean the admission events
-    cleaned_events = admissions.clean(admission_events)
-
-    #hourly admissions and discharges
-    hourly_result = admissions.analyze(cleaned_events, "hour")
-
-    #display results
-    print("Hourly Admissions and Discharges by Department:")
-    hourly_result.show(50, truncate=False)
-
-    #peak admissions per department
-    peak_admissions = peak_time.find_peak_per_department( hourly_result, "hour", "admissions")
-
-    #peak discharges per department
-    peak_discharges = peak_time.find_peak_per_department(hourly_result, "hour", "discharges")
-
-    #hospital peak admissions
-    hospital_peak_admissions = peak_time.find_hospital_peak(hourly_result, "hour", "admissions")
-
-    #hospital peak discharges
-    hospital_peak_discharges = peak_time.find_hospital_peak(hourly_result, "hour", "discharges")
-
-    print("Peak Admissions per Department:")
-    peak_admissions.show(truncate=False)
-
-    print("Peak Discharges per Department:")
-    peak_discharges.show(truncate=False)
-
-    print("Hospital Peak Admissions:")
-    hospital_peak_admissions.show(truncate=False)
-
-    print("Hospital Peak Discharges:")
-    hospital_peak_discharges.show(truncate=False)
-
-    #waiting time messages
-    waiting_events = (batch_df
-            .filter(col("message_type") == "WAITING")
-            .select(
-                "event_id",
-                "event_type",
-                "patient_id",
-                "department",
-                "bed_id",
-                "timestamp",
-                "wait_minutes"
-            )
-            .dropDuplicates(["event_id"])
-        )
-    #clean waiting events
-    cleaned_waiting = waiting.clean(waiting_events)
-    #waiting time analytics
-    waiting_result = waiting.analyze(cleaned_waiting)
-    
-    #waiting time results
-    print("Waiting Time Analytics by Department:")
-    waiting_result.show(50, truncate=False)
-
-# Get only bed status events
-bed_stream = (
-    classified_df
-    .filter(col("message_type") == "BED_STATUS")
-    .select(
-        "event_id",
-        "snapshot_id",
-        "bed_id",
-        "department",
-        "status",
-        "patient_id",
-        "timestamp"
-    )
-)
-#clean bed records
-cleaned_bed_stream = occupancy.clean(bed_stream)
-
-#occupancy aggregation
-occupancy_stream_result = occupancy.analyze(
-    cleaned_bed_stream,
-    "department"
-)
-
-def process_occupancy_batch(batch_df, batch_id):
-
-    print(f"\nOccupancy Batch: {batch_id}")
-    print("Complete Snapshot Occupancy Results:")
-
-    batch_df.orderBy(
-        "snapshot_time",
-        "department"
-    ).show(50, truncate=False)
-
-    #high occupancy
-    occupancy_status = high_occupancy.detect_high_occupancy(batch_df,HIGH_OCCUPANCY_THRESHOLD)
-    print("Occupancy Status:")
-    occupancy_status.orderBy("department").show(50, truncate=False)
-
-    #high occupancy alerts
-    high_occupancy_alerts = (high_occupancy.get_high_occupancy_alerts(occupancy_status))
-    print("High Occupancy Alerts:")
-    high_occupancy_alerts.show(50, truncate=False)
-
-    #alerts to kafka
-    if high_occupancy_alerts.limit(1).count() > 0:
-        alert_messages = high_occupancy_alerts.select(
-            concat_ws(":", col("snapshot_id"), col("department")).alias("key"),
-            to_json(
-                struct(
-                    col("snapshot_id"),
-                    col("department"),
-                    col("occupancy_status").alias("alert_type"),
-                    col("occupied_beds"),
-                    col("total_beds"),
-                    col("maintenance_beds"),
-                    col("usable_occupancy_pct"),
-                    lit(HIGH_OCCUPANCY_THRESHOLD).alias("threshold_pct"),
-                    col("snapshot_time")
-                )
-            ).alias("value")
-        )
-        (
-            alert_messages
-            .selectExpr(
-                "CAST(key AS STRING) AS key",
-                "CAST(value AS STRING) AS value"
-            )
-            .write
+# Read Kafka Stream
+kafka_df = (spark.readStream
             .format("kafka")
             .option("kafka.bootstrap.servers", BOOTSTRAP)
-            .option("topic", ALERT_TOPIC)
-            .save()
-        )
-        print("High occupancy alerts created successfully!")
-    else:
-        print("No high occupancy alerts in this batch.")
+            .option("subscribe", TOPIC)
+            .option("startingOffsets", "earliest")
+            .load())
 
-#process
-main_query = (
-    classified_df
-    .filter(col("message_type").isin("ADMISSION", "WAITING"))
-    .writeStream
-    .outputMode("append")
-    .foreachBatch(process_batch)
-    .option(
-        "checkpointLocation",
-        "/tmp/hospital_main_consumer_checkpoint_v2"
+df = (kafka_df
+      .select(from_json(col("value").cast("string"), schema).alias("data"))
+      .select("data.*"))
+
+
+# Classify Events
+admission_events = df.filter(col("event_type").isin("ADMIT", "DISCHARGE"))
+waiting_events = df.filter(col("event_type") == "WAITING")
+
+bed_events = (df.filter(col("snapshot_id").isNotNull())
+              .select("event_id", "snapshot_id", "bed_id",
+                      "department", "status", "patient_id", "timestamp"))
+
+
+# Cumulative Analytics
+cleaned_admissions = (admissions.clean(admission_events)
+    .filter("is_valid AND event_id IS NOT NULL").dropDuplicates(["event_id"]))
+
+hourly_result = admissions.analyze(cleaned_admissions, "hour")
+daily_result = admissions.analyze(cleaned_admissions, "daily")
+
+cleaned_waiting = (waiting.clean(waiting_events).filter("event_id IS NOT NULL").dropDuplicates(["event_id"]))
+
+waiting_result = waiting.analyze(cleaned_waiting)
+waiting_hourly = waiting.analyze(cleaned_waiting, "hour")
+waiting_alerts = waiting.analyze(cleaned_waiting, "alerts")
+
+occupancy_result = occupancy.analyze(occupancy.clean(bed_events), "department")
+
+
+# Admissions and Peak Time
+def process_admissions(batch_df, batch_id):
+    print(f"\nAdmissions Batch: {batch_id}")
+    batch_df.show(50, truncate=False)
+
+    for metric in ["admissions", "discharges"]:
+        print(f"Peak {metric} per Department:")
+        peak_time.find_peak_per_department(batch_df, "hour", metric).show()
+
+        print(f"Hospital Peak {metric}:")
+        peak_time.find_hospital_peak(batch_df, "hour", metric).show()
+
+def process_daily(batch_df, batch_id):
+    print(f"\nDaily Analytics Batch: {batch_id}")
+    batch_df.show(50, truncate=False)
+
+    weekday = batch_df.groupBy(
+        F.dayofweek("day").alias("weekday_num"),F.date_format("day", "E").alias("weekday"),
+        "department").agg(F.sum("admissions").alias("admissions"),F.sum("discharges").alias("discharges"))
+
+    print("Weekday Analytics:")
+    weekday.orderBy("weekday_num", "department").show()
+
+    for metric in ["admissions", "discharges"]:
+        print(f"Peak Weekday {metric}:")
+        peak_time.find_peak_per_department(weekday, "weekday", metric).show()
+
+        print(f"Hospital Peak Weekday {metric}:")
+        peak_time.find_hospital_peak(weekday, "weekday", metric).show()
+
+# Waiting Time
+def process_waiting(batch_df, batch_id):
+    print(f"\nWaiting Time Batch: {batch_id}")
+    batch_df.show(50, truncate=False)
+
+
+# Occupancy and Alerts
+def process_occupancy(batch_df, batch_id):
+    print(f"\nOccupancy Batch: {batch_id}")
+    batch_df.orderBy("snapshot_time", "department").show(50, truncate=False)
+
+    status = high_occupancy.detect_high_occupancy(
+        batch_df, HIGH_OCCUPANCY_THRESHOLD
     )
-    .start()
-)
-occupancy_query = (
-    occupancy_stream_result
-    .writeStream
-    .outputMode("complete")
-    .foreachBatch(process_occupancy_batch)
-    .option(
-        "checkpointLocation",
-        "/tmp/hospital_occupancy_checkpoint_v2"
+
+    alerts = high_occupancy.get_high_occupancy_alerts(status)
+
+    print("Occupancy Status:")
+    status.show(50, truncate=False)
+
+    print("High Occupancy Alerts:")
+    alerts.show(50, truncate=False)
+
+    messages = alerts.select(
+        concat_ws(":", col("snapshot_id"), col("department")).alias("key"),
+        to_json(struct(
+            "snapshot_id", "department",
+            col("occupancy_status").alias("alert_type"),
+            "occupied_beds", "total_beds", "maintenance_beds",
+            "usable_occupancy_pct",
+            lit(HIGH_OCCUPANCY_THRESHOLD).alias("threshold_pct"),
+            "snapshot_time"
+        )).alias("value")
     )
-    .trigger(processingTime="5 seconds")
-    .start()
-)
-#wait for both queries
+
+    if sent_alert_keys:
+        messages = messages.filter(~col("key").isin(list(sent_alert_keys)))
+
+    new_keys = [row.key for row in messages.select("key").collect()]
+
+    if new_keys:
+        (messages.write.format("kafka").option("kafka.bootstrap.servers", BOOTSTRAP).option("topic", ALERT_TOPIC).save())
+        sent_alert_keys.update(new_keys)
+
+
+# Shared Streaming Query
+def start_query(df, callback, checkpoint):
+    return (df.writeStream
+            .outputMode("complete")
+            .foreachBatch(callback)
+            .option("checkpointLocation", checkpoint)
+            .trigger(processingTime="5 seconds")
+            .start())
+
+# Start Queries
+admissions_query = start_query(
+    hourly_result, process_admissions,"/tmp/hospital_admissions_checkpoint_v4")
+
+waiting_query = start_query(
+    waiting_result, process_waiting,"/tmp/hospital_waiting_checkpoint_v4")
+
+occupancy_query = start_query(
+    occupancy_result, process_occupancy,"/tmp/hospital_occupancy_checkpoint_v2")
+
+daily_query = start_query(
+    daily_result, process_daily,"/tmp/hospital_daily_checkpoint_v1")
+
+waiting_hourly_query = start_query(
+    waiting_hourly, process_waiting,"/tmp/hospital_waiting_hourly_checkpoint_v1")
+
+waiting_alerts_query = start_query(
+    waiting_alerts, process_waiting,"/tmp/hospital_waiting_alerts_checkpoint_v1")
+
 spark.streams.awaitAnyTermination()

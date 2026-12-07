@@ -30,14 +30,14 @@ def clean(df):
     )
 
 
-def analyze(df):
-    if ANALYSIS == "hour":
+def analyze(df, analysis=ANALYSIS):
+    if analysis == "hour":
         return (df.groupBy(hour("ts").alias("hour"), "department")
                   .agg(count("*").alias("patients"),
                        round(avg("wait_minutes"), 1).alias("avg_wait"))
                   .orderBy("hour", "department"))
 
-    if ANALYSIS == "alerts":
+    if analysis == "alerts":
         long_wait = sum(when(col("wait_minutes") > THRESHOLD, 1).otherwise(0))
         return (df.groupBy("department")
                   .agg(count("*").alias("patients"),
